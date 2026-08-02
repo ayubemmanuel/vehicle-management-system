@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleet Showcase | PulseStudio Vehicle Engine</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="../plugins/bootstrap/css/bootstrap.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- PulseStudio Showcase CSS -->
+    <link rel="stylesheet" href="../css/pulse-showcase.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background-color: #0b0e1b; color: #ffffff;">
+
+    <div class="pulse-showcase-wrapper">
+
+        <!-- ==========================================
+             Header & Navbar (PulseStudio Style)
+             ========================================== -->
+        <header class="pulse-header">
+
+            <a href="../dashboard/index.html" class="pulse-brand">
+                <div class="pulse-brand-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <span>PulseStudio <small style="font-size: 0.65rem; color: #00f2fe; text-transform: uppercase; letter-spacing: 1px;">Fleet Hub</small></span>
+            </a>
+
+            <ul class="pulse-nav-links d-none d-lg-flex">
+                <li class="pulse-nav-item"><a href="../dashboard/index.html">Dashboard</a></li>
+                <li class="pulse-nav-item active"><a href="#">Showcase</a></li>
+                <li class="pulse-nav-item"><a href="index.html">Management</a></li>
+                <li class="pulse-nav-item"><a href="../trips/index.html">Trips Hub</a></li>
+                <li class="pulse-nav-item"><a href="../maintenance/index.html">Capabilities</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-3" style="gap: 1rem;">
+                <div class="live-system-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Live System</span>
+                </div>
+
+                <button class="pulse-btn-primary" data-toggle="modal" data-target="#vehicleModal">
+                    <i class="fas fa-plus"></i>
+                    <span>Launch Fleet &rarr;</span>
+                </button>
+            </div>
+
+        </header>
+
+        <!-- ==========================================
+             Category Filter Pills (PulseStudio Style)
+             ========================================== -->
+        <div class="pulse-filter-bar">
+            <div class="pulse-filter-container">
+                <button class="pulse-filter-btn active" onclick="filterCategory('All', this)">All Vehicles</button>
+                <button class="pulse-filter-btn" onclick="filterCategory('Sedan', this)">Web Applications (Sedans)</button>
+                <button class="pulse-filter-btn" onclick="filterCategory('SUV', this)">Mobile UI (SUVs)</button>
+                <button class="pulse-filter-btn" onclick="filterCategory('Electric', this)">AI Systems (Electric)</button>
+                <button class="pulse-filter-btn" onclick="filterCategory('Truck', this)">Commercial Trucks</button>
+                <button class="pulse-filter-btn" onclick="filterCategory('Van', this)">Fleet Vans</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             Showcase Grid Cards
+             ========================================== -->
+        <main class="container-fluid">
+            <div id="showcaseGrid" class="pulse-card-grid">
+                <!-- Dynamic Showcase Cards loaded by JS -->
+            </div>
+        </main>
+
+    </div>
+
+    <!-- ===========================
+         Vehicle Modal (Add / Edit)
+         =========================== -->
+    <div class="modal fade" id="vehicleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: #12162b; border: 1px solid rgba(0,242,254,0.3); color: #fff;">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h4 class="modal-title" style="color: #fff; font-weight: 700;">Add New Fleet Vehicle</h4>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <form id="vehicleForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="vehicleId">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Registration Number</label>
+                                <input type="text" id="registration_number" class="form-control" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);" required>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Make</label>
+                                <input type="text" id="make" class="form-control" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Model</label>
+                                <input type="text" id="model" class="form-control" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);" required>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Manufacture Year</label>
+                                <input type="number" id="manufacture_year" class="form-control" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Colour</label>
+                                <input type="text" id="color" class="form-control" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Fuel Type</label>
+                                <select id="fuel_type" class="form-control" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);">
+                                    <option>Petrol</option>
+                                    <option>Diesel</option>
+                                    <option>Hybrid</option>
+                                    <option>Electric</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Vehicle Type</label>
+                                <input type="text" id="vehicle_type" class="form-control" placeholder="e.g. Sedan, SUV, Truck, Van" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Status</label>
+                                <select id="status" class="form-control" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);">
+                                    <option>Available</option>
+                                    <option>On Trip</option>
+                                    <option>Maintenance</option>
+                                    <option>Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <label><i class="fas fa-image text-info mr-1"></i> Vehicle Photo URL</label>
+                                <input type="url" id="image_url" class="form-control" placeholder="https://images.unsplash.com/... or leave blank for auto-photo" style="background:#0b0e1b; color:#fff; border-color:rgba(255,255,255,0.2);">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="pulse-btn-primary">Save Vehicle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../plugins/jquery/jquery.min.js"></script>
+    <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/vehicle.js"></script>
+
+    <script>
+        let currentFilter = 'All';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadShowcaseGrid();
+        });
+
+        async function loadShowcaseGrid() {
+            try {
+                const result = await apiRequest("/vehicles");
+                if (!result.success) return;
+                window.allVehiclesData = result.data;
+                renderPulseShowcase(result.data, currentFilter);
+            } catch (err) {
+                console.error("Failed to load showcase grid:", err);
+            }
+        }
+
+        function filterCategory(category, btnElement) {
+            currentFilter = category;
+            document.querySelectorAll('.pulse-filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            if (window.allVehiclesData) {
+                renderPulseShowcase(window.allVehiclesData, category);
+            }
+        }
+
+        function renderPulseShowcase(vehicles, filter) {
+            const container = document.getElementById("showcaseGrid");
+            container.innerHTML = "";
+
+            const filtered = vehicles.filter(v => {
+                if (filter === 'All') return true;
+                const type = (v.vehicle_type || "").toLowerCase();
+                const make = (v.make || "").toLowerCase();
+                const fuel = (v.fuel_type || "").toLowerCase();
+
+                if (filter === 'Sedan') return type.includes('sedan') || type.includes('saloon') || make.includes('toyota') || make.includes('bmw') || make.includes('benz');
+                if (filter === 'SUV') return type.includes('suv') || make.includes('land cruiser') || make.includes('prado');
+                if (filter === 'Electric') return fuel.includes('electric') || fuel.includes('hybrid') || make.includes('tesla');
+                if (filter === 'Truck') return type.includes('truck') || type.includes('pickup') || make.includes('isuzu');
+                if (filter === 'Van') return type.includes('van') || type.includes('transit');
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5 text-muted">
+                        <i class="fas fa-car-side fa-3x mb-3" style="color: #00f2fe;"></i>
+                        <h4>No vehicles found in this category</h4>
+                        <p>Try selecting another filter or add a new vehicle to the showcase.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(vehicle => {
+                const imgUrl = getVehicleImageUrl(vehicle);
+                const statusClass = 'badge-status-' + (vehicle.status || '').toLowerCase().replace(/\s+/g, '');
+                
+                // Determine Category Overlay Badge Title
+                let categoryOverlay = "Web Applications";
+                const typeLower = (vehicle.vehicle_type || "").toLowerCase();
+                if (typeLower.includes("suv") || vehicle.make.toLowerCase().includes("prado")) categoryOverlay = "Mobile UI";
+                else if (typeLower.includes("electric") || vehicle.fuel_type === "Electric") categoryOverlay = "AI Systems";
+                else if (typeLower.includes("truck")) categoryOverlay = "Logistics Tech";
+                else if (typeLower.includes("van")) categoryOverlay = "Fleet Delivery";
+
+                container.innerHTML += `
+                    <div class="pulse-card">
+                        <div class="pulse-card-media">
+                            <img src="${imgUrl}" alt="${vehicle.make} ${vehicle.model}" onerror="this.src='${REALISTIC_VEHICLE_IMAGES.default}'">
+                            <span class="pulse-card-status-badge ${statusClass}">
+                                &bull; ${vehicle.status}
+                            </span>
+                            <span class="pulse-card-category-badge">
+                                ${categoryOverlay}
+                            </span>
+                        </div>
+                        <div class="pulse-card-body">
+                            <h3 class="pulse-card-title">${vehicle.make} ${vehicle.model}</h3>
+                            <p class="pulse-card-subtitle">
+                                Registration: <span style="color: #00f2fe; font-weight: 600;">${vehicle.registration_number}</span> &bull; High-efficiency telemetry asset ready for dispatch.
+                            </p>
+                            <div class="pulse-card-tags">
+                                <span class="pulse-tag-pill"><i class="far fa-calendar-alt mr-1"></i> ${vehicle.manufacture_year || '2024'}</span>
+                                <span class="pulse-tag-pill"><i class="fas fa-gas-pump mr-1"></i> ${vehicle.fuel_type || 'Petrol'}</span>
+                                <span class="pulse-tag-pill"><i class="fas fa-palette mr-1"></i> ${vehicle.color || 'Custom'}</span>
+                                <span class="pulse-tag-pill"><i class="fas fa-microchip mr-1"></i> Glassmorphism</span>
+                            </div>
+                            <div class="pulse-card-actions">
+                                <button class="pulse-action-btn" title="Edit Vehicle" onclick="editVehicle(${vehicle.id})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="pulse-action-btn" title="View High-Res Photo" onclick="previewVehicleImage('${imgUrl}', '${vehicle.make} ${vehicle.model}')">
+                                    <i class="fas fa-expand-arrows-alt"></i>
+                                </button>
+                                <button class="pulse-action-btn text-danger" title="Delete Vehicle" onclick="deleteVehicle(${vehicle.id})">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+
+</html>

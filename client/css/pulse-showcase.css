@@ -1,0 +1,381 @@
+/* ==========================================================================
+   PulseStudio Dark Glassmorphism & Fleet Showcase Design System
+   ========================================================================== */
+
+:root {
+    --pulse-bg: #0b0e1b;
+    --pulse-card-bg: rgba(18, 22, 43, 0.85);
+    --pulse-card-border: rgba(255, 255, 255, 0.08);
+    --pulse-card-hover-border: rgba(0, 242, 254, 0.4);
+    --pulse-text-bright: #ffffff;
+    --pulse-text-muted: #94a3b8;
+    --pulse-accent-cyan: #00f2fe;
+    --pulse-accent-blue: #4facfe;
+    --pulse-accent-purple: #7928ca;
+    --pulse-gradient-primary: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    --pulse-gradient-glow: linear-gradient(135deg, rgba(0, 242, 254, 0.25) 0%, rgba(79, 172, 254, 0.25) 100%);
+    --pulse-shadow-glow: 0 8px 32px 0 rgba(0, 242, 254, 0.15);
+}
+
+/* Base Pulse Studio Container */
+.pulse-showcase-wrapper {
+    background-color: var(--pulse-bg);
+    color: var(--pulse-text-bright);
+    min-height: 100vh;
+    padding: 1.5rem 1rem 3rem 1rem;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Header & Top Bar */
+.pulse-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: rgba(18, 22, 43, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--pulse-card-border);
+    border-radius: 16px;
+    margin-bottom: 2rem;
+}
+
+.pulse-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--pulse-text-bright);
+    text-decoration: none !important;
+}
+
+.pulse-brand-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--pulse-gradient-primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+}
+
+.pulse-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pulse-nav-item a {
+    color: var(--pulse-text-muted);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.pulse-nav-item.active a,
+.pulse-nav-item a:hover {
+    color: var(--pulse-text-bright);
+}
+
+.pulse-nav-item.active a {
+    border-bottom: 2px solid var(--pulse-accent-cyan);
+    padding-bottom: 4px;
+}
+
+/* Live System Badge */
+.live-system-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: #10b981;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+    animation: pulseGlow 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Launch / Action Pill Button */
+.pulse-btn-primary {
+    background: var(--pulse-gradient-primary);
+    color: #fff !important;
+    font-weight: 600;
+    border: none;
+    padding: 0.55rem 1.4rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+.pulse-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 242, 254, 0.5);
+}
+
+/* Category Filter Bar */
+.pulse-filter-bar {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0 2.5rem 0;
+}
+
+.pulse-filter-container {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(18, 22, 43, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.35rem;
+    border-radius: 40px;
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.pulse-filter-btn {
+    background: transparent;
+    border: none;
+    color: var(--pulse-text-muted);
+    font-weight: 500;
+    padding: 0.5rem 1.3rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 0.9rem;
+}
+
+.pulse-filter-btn.active {
+    background: var(--pulse-gradient-primary);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
+}
+
+.pulse-filter-btn:hover:not(.active) {
+    color: var(--pulse-text-bright);
+}
+
+/* Card Showcase Grid */
+.pulse-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.75rem;
+}
+
+/* Showcase Card Component */
+.pulse-card {
+    background: var(--pulse-card-bg);
+    border: 1px solid var(--pulse-card-border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+    backdrop-filter: blur(12px);
+    position: relative;
+}
+
+.pulse-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--pulse-card-hover-border);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 242, 254, 0.15);
+}
+
+/* Card Image Header & Overlay Badge */
+.pulse-card-media {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #0f1322;
+}
+
+.pulse-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pulse-card:hover .pulse-card-media img {
+    transform: scale(1.08);
+}
+
+.pulse-card-category-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(11, 14, 27, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--pulse-text-bright);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.3px;
+}
+
+.pulse-card-status-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-status-available { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.5); color: #34d399; }
+.badge-status-ontrip { background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.5); color: #60a5fa; }
+.badge-status-maintenance { background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.5); color: #fbbf24; }
+.badge-status-inactive { background: rgba(107, 114, 128, 0.2); border: 1px solid rgba(107, 114, 128, 0.5); color: #9ca3af; }
+
+/* Card Content Body */
+.pulse-card-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.pulse-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.pulse-card-subtitle {
+    font-size: 0.88rem;
+    color: var(--pulse-text-muted);
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+}
+
+/* Spec Tags Pills at Bottom of Card */
+.pulse-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pulse-tag-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pulse-card:hover .pulse-tag-pill {
+    background: rgba(0, 242, 254, 0.08);
+    border-color: rgba(0, 242, 254, 0.2);
+    color: #e2e8f0;
+}
+
+/* Card Action Footer */
+.pulse-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.pulse-action-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pulse-action-btn:hover {
+    background: var(--pulse-gradient-primary);
+    border-color: transparent;
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+}
+
+/* View Switcher Bar */
+.view-switcher-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    background: rgba(18, 22, 43, 0.6);
+    padding: 0.75rem 1.25rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.view-toggle-group {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.view-toggle-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.view-toggle-btn.active {
+    background: var(--pulse-gradient-primary);
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 242, 254, 0.3);
+}

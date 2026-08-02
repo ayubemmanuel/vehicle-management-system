@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../dist/css/adminlte.min.css">
 
     <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/pulse-showcase.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -44,10 +45,20 @@
                     <div class="row mb-2">
 
                         <div class="col-sm-6">
-                            <h1>Vehicle Management</h1>
+                            <h1 class="d-flex align-items-center gap-2">
+                                <span>Vehicle Management</span>
+                                <span class="live-system-badge ml-3" style="font-size: 0.75rem;">
+                                    <span class="pulse-dot"></span> Live System
+                                </span>
+                            </h1>
                         </div>
 
                         <div class="col-sm-6 text-right">
+
+                            <a href="showcase.html" class="pulse-btn-primary mr-2" style="font-size: 0.88rem; padding: 0.45rem 1.1rem;">
+                                <i class="fas fa-bolt"></i>
+                                <span>Pulse Showcase &rarr;</span>
+                            </a>
 
                             <button class="btn btn-primary" data-toggle="modal" data-target="#vehicleModal">
 
