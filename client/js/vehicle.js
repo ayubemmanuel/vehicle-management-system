@@ -96,22 +96,24 @@ async function loadVehicles() {
 
             tbody.innerHTML += `
                 <tr>
-                    <td class="text-center align-middle">
+                    <td class="text-center align-middle" style="width: 85px;">
                         <img src="${imgUrl}"
                              alt="${vehicle.make} ${vehicle.model}"
-                             class="vehicle-avatar rounded-circle shadow-sm"
-                             title="Click to preview photo"
+                             class="vehicle-avatar rounded shadow-sm"
+                             title="Click for full-screen photo"
                              onclick="previewVehicleImage('${imgUrl}', '${titleEscaped}')"
                              onerror="this.src='${REALISTIC_VEHICLE_IMAGES.default}'">
                     </td>
-                    <td class="align-middle"><strong>${vehicle.registration_number}</strong></td>
-                    <td class="align-middle">${vehicle.make}</td>
+                    <td class="align-middle">
+                        <span class="license-plate-badge">${vehicle.registration_number}</span>
+                    </td>
+                    <td class="align-middle font-weight-bold" style="color: #1e293b;">${vehicle.make}</td>
                     <td class="align-middle">${vehicle.model}</td>
                     <td class="align-middle">${vehicle.manufacture_year || "-"}</td>
                     <td class="align-middle">${vehicle.color || "-"}</td>
-                    <td class="align-middle">${vehicle.fuel_type || "-"}</td>
+                    <td class="align-middle"><span class="badge badge-light border">${vehicle.fuel_type || "Petrol"}</span></td>
                     <td class="align-middle">
-                        <span class="badge badge-${statusColor(vehicle.status)}">
+                        <span class="badge badge-${statusColor(vehicle.status)}" style="font-size: 0.82rem; padding: 0.35rem 0.65rem;">
                             ${vehicle.status}
                         </span>
                     </td>
