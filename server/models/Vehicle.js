@@ -50,9 +50,10 @@ class Vehicle {
                 color,
                 vehicle_type,
                 fuel_type,
-                status
+                status,
+                image_url
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         `;
 
         const [result] = await db.query(sql, [
@@ -63,7 +64,8 @@ class Vehicle {
             vehicle.color,
             vehicle.vehicle_type,
             vehicle.fuel_type,
-            vehicle.status
+            vehicle.status,
+            vehicle.image_url || null
         ]);
 
         return {
@@ -88,7 +90,8 @@ class Vehicle {
                 color = ?,
                 vehicle_type = ?,
                 fuel_type = ?,
-                status = ?
+                status = ?,
+                image_url = ?
             WHERE id = ?
         `;
 
@@ -101,6 +104,7 @@ class Vehicle {
             vehicle.vehicle_type,
             vehicle.fuel_type,
             vehicle.status,
+            vehicle.image_url || null,
             id
         ]);
 

@@ -87,6 +87,7 @@
 
                                     <tr>
 
+                                        <th width="70" class="text-center">Photo</th>
                                         <th>Registration</th>
                                         <th>Make</th>
                                         <th>Model</th>
@@ -250,7 +251,7 @@
 
                                     <label>Vehicle Type</label>
 
-                                    <input type="text" id="vehicle_type" class="form-control">
+                                    <input type="text" id="vehicle_type" class="form-control" placeholder="e.g. Sedan, SUV, Truck, Van">
 
                                 </div>
 
@@ -270,6 +271,24 @@
                                         <option>Inactive</option>
 
                                     </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-12">
+
+                                <div class="form-group">
+
+                                    <label><i class="fas fa-image text-primary mr-1"></i> Vehicle Photo URL</label>
+
+                                    <input type="url" id="image_url" class="form-control" placeholder="https://images.unsplash.com/... or leave blank for realistic auto-photo">
+
+                                    <small class="form-text text-muted">Leave empty to automatically assign a high-quality realistic photo based on make & type.</small>
 
                                 </div>
 
