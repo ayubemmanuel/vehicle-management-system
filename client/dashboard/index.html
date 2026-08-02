@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Vehicle Management System</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+    <div class="wrapper">
+
+        <!-- Navbar -->
+        <div id="navbar"></div>
+
+        <!-- Sidebar -->
+        <div id="sidebar"></div>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+
+            <!-- Page Header -->
+            <section class="content-header">
+                <div class="container-fluid">
+
+                    <div class="row mb-2">
+
+                        <div class="col-sm-6">
+                            <h1>Dashboard</h1>
+                        </div>
+
+                        <div class="col-sm-6 text-right">
+                            <span id="currentDate"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Main Content -->
+            <section class="content">
+
+                <div class="container-fluid">
+
+                    <!-- Statistics -->
+                    <div class="row">
+
+                        <div class="col-lg-3 col-6">
+
+                            <div class="small-box bg-info">
+
+                                <div class="inner">
+
+                                    <h3 id="totalVehicles">0</h3>
+
+                                    <p>Total Vehicles</p>
+
+                                </div>
+
+                                <div class="icon">
+                                    <i class="fas fa-car"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+
+                            <div class="small-box bg-success">
+
+                                <div class="inner">
+
+                                    <h3 id="totalDrivers">0</h3>
+
+                                    <p>Total Drivers</p>
+
+                                </div>
+
+                                <div class="icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+
+                            <div class="small-box bg-warning">
+
+                                <div class="inner">
+
+                                    <h3 id="activeTrips">0</h3>
+
+                                    <p>Active Trips</p>
+
+                                </div>
+
+                                <div class="icon">
+                                    <i class="fas fa-route"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+
+                            <div class="small-box bg-danger">
+
+                                <div class="inner">
+
+                                    <h3 id="maintenanceCount">0</h3>
+
+                                    <p>Maintenance</p>
+
+                                </div>
+
+                                <div class="icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Welcome Card -->
+                    <div class="row">
+
+                        <div class="col-12">
+
+                            <div class="card">
+
+                                <div class="card-header">
+
+                                    <h3 class="card-title">
+                                        Welcome to Vehicle Management System
+                                    </h3>
+
+                                </div>
+
+                                <div class="card-body">
+
+                                    <h5 id="welcomeUser"></h5>
+
+                                    <p>
+                                        Use the menu on the left to manage vehicles,
+                                        drivers, trips, fuel, maintenance, and reports.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div id="footer"></div>
+
+    </div>
+
+    <!-- jQuery -->
+    <script src="../plugins/jquery/jquery.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AdminLTE -->
+    <script src="../dist/js/adminlte.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Project Scripts -->
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+    <script>
+        // Redirect if user is not logged in
+        if (!isLoggedIn()) {
+            window.location.href = "../auth/login.html";
+        }
+
+        const user = getUser();
+
+        if (user) {
+            document.getElementById("welcomeUser").textContent =
+                `Welcome back, ${user.full_name}!`;
+        }
+
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString();
+    </script>
+
+</body>
+
+</html>

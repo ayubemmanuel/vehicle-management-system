@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User</title>
+
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+</head>
+
+<body class="hold-transition register-page">
+
+    <div class="register-box">
+
+        <div class="register-logo">
+            <b>Vehicle</b>MS
+        </div>
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h4 class="text-center mb-4">Create Account</h4>
+
+                <form id="registerForm">
+
+                    <input type="text" id="full_name" class="form-control mb-3" placeholder="Full Name" required>
+
+                    <input type="text" id="username" class="form-control mb-3" placeholder="Username" required>
+
+                    <input type="email" id="email" class="form-control mb-3" placeholder="Email" required>
+
+                    <input type="password" id="password" class="form-control mb-3" placeholder="Password" required>
+
+                    <select id="role" class="form-control mb-3">
+
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+
+                    </select>
+
+                    <button class="btn btn-success btn-block" type="submit">
+
+                        Register
+
+                    </button>
+
+                </form>
+
+                <div id="message" class="mt-3"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../plugins/jquery/jquery.min.js"></script>
+    <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../dist/js/adminlte.min.js"></script>
+
+    <script src="../js/register.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/utils.js"></script>
+
+</body>
+
+</html>
