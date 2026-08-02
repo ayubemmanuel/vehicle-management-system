@@ -1,5 +1,8 @@
 let vehicleTable = null;
 
+// ===============================
+// Initialize Page
+// ===============================
 document.addEventListener("DOMContentLoaded", () => {
     loadVehicles();
 
@@ -8,20 +11,17 @@ document.addEventListener("DOMContentLoaded", () => {
         .addEventListener("submit", saveVehicle);
 });
 
-// ==========================
-// Load Vehicles
-// ==========================
+// ===============================
+// Load All Vehicles
+// ===============================
 async function loadVehicles() {
+
     try {
+
         const result = await apiRequest("/vehicles");
 
         if (!result.success) {
-            showError(result.message);
-            return;
-        }
-
-        if ($.fn.DataTable.isDataTable("#vehicleTable")) {
-            $("#vehicleTable").DataTable().destroy();
+            return Swal.fire("Error", result.message, "error");
         }
 
         const tbody = document.getElementById("vehicleTableBody");
@@ -35,14 +35,15 @@ async function loadVehicles() {
                     <td>${vehicle.make}</td>
                     <td>${vehicle.model}</td>
                     <td>${vehicle.manufacture_year}</td>
-                    <td>${vehicle.color ?? ""}</td>
-                    <td>${vehicle.fuel_type ?? ""}</td>
+                    <td>${vehicle.color || ""}</td>
+                    <td>${vehicle.fuel_type || ""}</td>
                     <td>
-                        <span class="badge badge-${getStatusColor(vehicle.status)}">
+                        <span class="badge badge-${statusColor(vehicle.status)}">
                             ${vehicle.status}
                         </span>
                     </td>
                     <td>
+
                         <button
                             class="btn btn-warning btn-sm"
                             onclick="editVehicle(${vehicle.id})">
@@ -58,11 +59,16 @@ async function loadVehicles() {
                             <i class="fas fa-trash"></i>
 
                         </button>
+
                     </td>
                 </tr>
             `;
 
         });
+
+        if ($.fn.DataTable.isDataTable("#vehicleTable")) {
+            $("#vehicleTable").DataTable().destroy();
+        }
 
         vehicleTable = $("#vehicleTable").DataTable({
             responsive: true,
@@ -71,14 +77,18 @@ async function loadVehicles() {
         });
 
     } catch (error) {
+
         console.error(error);
-        showError("Unable to load vehicles.");
+
+        Swal.fire("Error", "Unable to load vehicles.", "error");
+
     }
+
 }
 
-// ==========================
+// ===============================
 // Save Vehicle
-// ==========================
+// ===============================
 async function saveVehicle(e) {
 
     e.preventDefault();
@@ -86,23 +96,25 @@ async function saveVehicle(e) {
     const id = document.getElementById("vehicleId").value;
 
     const vehicle = {
-        registration_number: document.getElementById("registration_number").value,
-        make: document.getElementById("make").value,
-        model: document.getElementById("model").value,
+        registration_number: document.getElementById("registration_number").value.trim(),
+        make: document.getElementById("make").value.trim(),
+        model: document.getElementById("model").value.trim(),
         manufacture_year: document.getElementById("manufacture_year").value,
-        color: document.getElementById("color").value,
-        vehicle_type: document.getElementById("vehicle_type").value,
+        color: document.getElementById("color").value.trim(),
+        vehicle_type: document.getElementById("vehicle_type").value.trim(),
         fuel_type: document.getElementById("fuel_type").value,
         status: document.getElementById("status").value
     };
 
+    console.log("Saving Vehicle:", vehicle);
+
     try {
 
-        let result;
+        let response;
 
         if (id === "") {
 
-            result = await apiRequest(
+            response = await apiRequest(
                 "/vehicles",
                 "POST",
                 vehicle
@@ -110,7 +122,7 @@ async function saveVehicle(e) {
 
         } else {
 
-            result = await apiRequest(
+            response = await apiRequest(
                 `/vehicles/${id}`,
                 "PUT",
                 vehicle
@@ -118,37 +130,40 @@ async function saveVehicle(e) {
 
         }
 
-        if (result.success) {
+        console.log(response);
 
-            showSuccess(result.message || "Vehicle saved successfully.");
-
-            $("#vehicleModal").modal("hide");
-
-            document.getElementById("vehicleForm").reset();
-
-            document.getElementById("vehicleId").value = "";
-
-            loadVehicles();
-
-        } else {
-
-            showError(result.message);
-
+        if (!response.success) {
+            return Swal.fire("Error", response.message, "error");
         }
+
+        Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: response.message,
+            timer: 1500,
+            showConfirmButton: false
+        });
+
+        document.getElementById("vehicleForm").reset();
+        document.getElementById("vehicleId").value = "";
+
+        $("#vehicleModal").modal("hide");
+
+        loadVehicles();
 
     } catch (error) {
 
         console.error(error);
 
-        showError("Server error.");
+        Swal.fire("Error", "Failed to save vehicle.", "error");
 
     }
 
 }
 
-// ==========================
+// ===============================
 // Edit Vehicle
-// ==========================
+// ===============================
 async function editVehicle(id) {
 
     try {
@@ -156,11 +171,7 @@ async function editVehicle(id) {
         const result = await apiRequest(`/vehicles/${id}`);
 
         if (!result.success) {
-
-            showError(result.message);
-
-            return;
-
+            return Swal.fire("Error", result.message, "error");
         }
 
         const vehicle = result.data;
@@ -175,7 +186,7 @@ async function editVehicle(id) {
         document.getElementById("fuel_type").value = vehicle.fuel_type;
         document.getElementById("status").value = vehicle.status;
 
-        $(".modal-title").text("Edit Vehicle");
+        document.querySelector(".modal-title").innerText = "Edit Vehicle";
 
         $("#vehicleModal").modal("show");
 
@@ -183,69 +194,65 @@ async function editVehicle(id) {
 
         console.error(error);
 
-        showError("Unable to load vehicle.");
+        Swal.fire("Error", "Unable to load vehicle.", "error");
 
     }
 
 }
 
-// ==========================
+// ===============================
 // Delete Vehicle
-// ==========================
-function deleteVehicle(id) {
+// ===============================
+async function deleteVehicle(id) {
 
-    Swal.fire({
-
+    const confirm = await Swal.fire({
         title: "Delete Vehicle?",
         text: "This action cannot be undone.",
-
         icon: "warning",
-
         showCancelButton: true,
+        confirmButtonText: "Delete",
+        confirmButtonColor: "#d33"
+    });
 
-        confirmButtonColor: "#d33",
+    if (!confirm.isConfirmed) return;
 
-        confirmButtonText: "Delete"
+    try {
 
-    }).then(async (result) => {
+        const result = await apiRequest(
+            `/vehicles/${id}`,
+            "DELETE"
+        );
 
-        if (!result.isConfirmed) return;
-
-        try {
-
-            const response = await apiRequest(
-                `/vehicles/${id}`,
-                "DELETE"
-            );
-
-            if (response.success) {
-
-                showSuccess("Vehicle deleted successfully.");
-
-                loadVehicles();
-
-            } else {
-
-                showError(response.message);
-
-            }
-
-        } catch (error) {
-
-            console.error(error);
-
-            showError("Unable to delete vehicle.");
-
+        if (!result.success) {
+            return Swal.fire("Error", result.message, "error");
         }
 
-    });
+        Swal.fire(
+            "Deleted!",
+            result.message,
+            "success"
+        );
+
+        loadVehicles();
+
+    } catch (error) {
+
+        console.error(error);
+
+        Swal.fire(
+            "Error",
+            "Unable to delete vehicle.",
+            "error"
+        );
+
+    }
 
 }
 
-// ==========================
-// Status Badge Colours
-// ==========================
-function getStatusColor(status) {
+// ===============================
+// Badge Colour
+// ===============================
+function statusColor(status) {
 
     switch (status) {
 

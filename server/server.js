@@ -50,6 +50,14 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../client/index.html"));
 });
 
+app.post("/test", (req, res) => {
+    console.log(req.body);
+
+    res.json({
+        success: true,
+        body: req.body
+    });
+});
 // =============================
 // 404 Route
 // =============================
